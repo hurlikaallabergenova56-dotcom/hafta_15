@@ -1,0 +1,38 @@
+exec sirala3 203
+
+create  procedure  sirala3
+@s3 int
+as
+begin
+select verilen_urun.musteri_kodu,sum(sut_tutar) ,sum(urun_tutar)
+FROM alinan_sut
+INNER JOIN verilen_urun
+ON alinan_sut.musteri_kodu=verilen_urun.musteri_kodu
+ where (alinan_sut.musteri_kodu=@s3)
+group by verilen_urun.musteri_kodu
+order by sum(urun_tutar) desc
+
+end
+
+
+
+select verilen_urun.musteri_kodu,sum(sut_tutar) ,sum(urun_tutar)
+FROM alinan_sut
+INNER JOIN verilen_urun
+ON alinan_sut.musteri_kodu=verilen_urun.musteri_kodu
+
+
+select *
+from alinan_sut
+where sut_lt>(select avg (sut_lt)
+from alinan_sut)
+
+
+
+select avg (veli ) as toplam from(
+select verilen_urun.musteri_kodu,sum(sut_tutar)as ali  ,sum(urun_tutar) as veli
+FROM alinan_sut
+INNER JOIN verilen_urun
+ON alinan_sut.musteri_kodu=verilen_urun.musteri_kodu
+group by verilen_urun.musteri_kodu
+) as uretilen
